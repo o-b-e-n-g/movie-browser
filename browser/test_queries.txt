@@ -1,0 +1,7 @@
+# Test queries for checking the BM25 code only. These are not the project query set.
+heist goes wrong
+zombies attack
+arranged marriage
+boxing champion
+ghost haunts the house
+orphan looking for a family

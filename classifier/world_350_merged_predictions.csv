@@ -1,0 +1,351 @@
+wiki_id,title,label,pred,p_pred,p_true,top1,top2,margin
+15186845,Porky & Daffy,Not our world,Not our world,0.622,0.622,Not our world,Our world,0.245
+948223,Mr. Destiny,Not our world,Our world,0.942,0.058,Our world,Not our world,0.884
+2863646,Everyone's Hero,Not our world,Our world,0.875,0.125,Our world,Not our world,0.75
+8012754,Xtro II: The Second Encounter,Not our world,Our world,0.824,0.176,Our world,Not our world,0.648
+34467400,The Whalers,Not our world,Our world,0.806,0.194,Our world,Not our world,0.612
+31068635,The Woods Are Full Of Cuckoos,Not our world,Our world,0.683,0.317,Our world,Not our world,0.366
+18691454,One Meat Brawl,Not our world,Our world,0.693,0.307,Our world,Not our world,0.386
+2243626,"Bell, Book and Candle",Not our world,Our world,0.833,0.167,Our world,Not our world,0.666
+1040518,Zombi 2,Not our world,Our world,0.676,0.324,Our world,Not our world,0.353
+20571157,The Shooting Of Dan McGoo,Not our world,Our world,0.946,0.054,Our world,Not our world,0.891
+7013864,A Coach for Cinderella,Not our world,Our world,0.613,0.387,Our world,Not our world,0.226
+28273569,The Last Trick,Not our world,Our world,0.504,0.496,Our world,Not our world,0.009
+2903806,Pisaj,Not our world,Our world,0.921,0.079,Our world,Not our world,0.842
+19131114,Money No Enough 2,Not our world,Our world,0.947,0.053,Our world,Not our world,0.894
+26084701,Infestation,Not our world,Our world,0.565,0.435,Our world,Not our world,0.13
+14421585,Sick Nurses,Not our world,Our world,0.902,0.098,Our world,Not our world,0.804
+26063763,Troublesome Night 17,Not our world,Our world,0.694,0.306,Our world,Not our world,0.388
+28710312,Crayon Shin-chan: Adventure in Henderland,Not our world,Our world,0.811,0.189,Our world,Not our world,0.621
+12126877,Iczer Reborn,Not our world,Our world,0.762,0.238,Our world,Not our world,0.524
+5261640,La-Tha-Pii,Not our world,Our world,0.941,0.059,Our world,Not our world,0.883
+11916661,Call for Love,Not our world,Our world,0.962,0.038,Our world,Not our world,0.924
+15477338,Grand Canyonscope,Not our world,Our world,0.887,0.113,Our world,Not our world,0.773
+2756990,Sleepstalker,Not our world,Our world,0.927,0.073,Our world,Not our world,0.854
+30627321,Gor,Not our world,Not our world,0.752,0.752,Not our world,Our world,0.503
+13632321,The Fella with the Fiddle,Not our world,Our world,0.664,0.336,Our world,Not our world,0.327
+1141701,Santa And The Three Bears,Not our world,Our world,0.769,0.231,Our world,Not our world,0.538
+30084641,Faeries,Not our world,Not our world,0.834,0.834,Not our world,Our world,0.668
+9851612,His Mouse Friday,Not our world,Our world,0.549,0.451,Our world,Not our world,0.099
+1271416,Hillbilly Hare,Not our world,Our world,0.703,0.297,Our world,Not our world,0.406
+17753400,Helter Shelter,Not our world,Our world,0.523,0.477,Our world,Not our world,0.047
+16024773,The Bedeviled,Not our world,Our world,0.957,0.043,Our world,Not our world,0.914
+26007256,Blood Dolls,Not our world,Our world,0.774,0.226,Our world,Not our world,0.548
+4041456,Can Of Worms,Not our world,Not our world,0.787,0.787,Not our world,Our world,0.575
+23094610,Knights of Bloodsteel,Not our world,Our world,0.712,0.288,Our world,Not our world,0.424
+26816024,Digimon Frontier: Island of Lost Digimon,Not our world,Our world,0.58,0.42,Our world,Not our world,0.159
+21966094,Return of Mr. Superman,Not our world,Our world,0.825,0.175,Our world,Not our world,0.65
+26025062,Troublesome Night 7,Not our world,Our world,0.637,0.363,Our world,Not our world,0.274
+2709646,Android,Not our world,Our world,0.94,0.06,Our world,Not our world,0.879
+31533009,Hidden 3D,Not our world,Not our world,0.514,0.514,Not our world,Our world,0.028
+11853416,The Christmas That Almost Wasn't,Not our world,Our world,0.788,0.212,Our world,Not our world,0.575
+5315438,Creature from the Haunted Sea,Not our world,Our world,0.801,0.199,Our world,Not our world,0.602
+20727881,A Muppets Christmas: Letters to Santa,Not our world,Not our world,0.595,0.595,Not our world,Our world,0.189
+18497485,Doraemon: The New Record of Nobita: Spaceblazer,Not our world,Not our world,0.662,0.662,Not our world,Our world,0.324
+25852344,Putty Tat Trouble,Not our world,Our world,0.596,0.404,Our world,Not our world,0.192
+28715960,Demon Wind,Not our world,Not our world,0.568,0.568,Not our world,Our world,0.136
+7784456,Willy McBean and his Magic Machine,Not our world,Our world,0.732,0.268,Our world,Not our world,0.465
+6641186,Vyapari,Not our world,Our world,0.958,0.042,Our world,Not our world,0.917
+3204413,"I Want a Dog for Christmas, Charlie Brown",Not our world,Not our world,0.606,0.606,Not our world,Our world,0.212
+5317465,SSSSSSS,Not our world,Not our world,0.517,0.517,Not our world,Our world,0.033
+869607,Duck Dodgers in the 24½th Century,Not our world,Not our world,0.79,0.79,Not our world,Our world,0.58
+11680708,La Setta,Not our world,Our world,0.919,0.081,Our world,Not our world,0.838
+26007224,Mystery Monsters,Not our world,Our world,0.749,0.251,Our world,Not our world,0.497
+18406924,Dayo: Sa Mundo ng Elementalia,Not our world,Our world,0.891,0.109,Our world,Not our world,0.782
+14738699,Dopey Dicks,Not our world,Our world,0.69,0.31,Our world,Not our world,0.381
+34384101,The Rookie Bear,Not our world,Our world,0.889,0.111,Our world,Not our world,0.778
+16635453,Dance in the Rain,Our world,Our world,0.977,0.977,Our world,Not our world,0.953
+30857702,Virgin Territory,Our world,Our world,0.976,0.976,Our world,Not our world,0.953
+26153527,The Bushwhackers,Our world,Our world,0.92,0.92,Our world,Not our world,0.841
+9815938,The Gilded Lily,Our world,Our world,0.957,0.957,Our world,Not our world,0.915
+21972505,Hot Rod Girls Save The World,Our world,Our world,0.871,0.871,Our world,Not our world,0.742
+26761990,"At Last, Okemah!",Our world,Our world,0.885,0.885,Our world,Not our world,0.77
+9543858,First Snow,Our world,Our world,0.734,0.734,Our world,Not our world,0.469
+12686515,Sardari Begum,Our world,Our world,0.948,0.948,Our world,Not our world,0.897
+296466,The Man on the Train,Our world,Our world,0.906,0.906,Our world,Not our world,0.812
+18599377,There's Always Tomorrow,Our world,Our world,0.943,0.943,Our world,Not our world,0.886
+3556758,Dang Bireley's and Young Gangsters,Our world,Our world,0.949,0.949,Our world,Not our world,0.898
+31156880,Iruvattam Manavaatti,Our world,Our world,0.913,0.913,Our world,Not our world,0.827
+36262838,Coño Problems,Our world,Our world,0.928,0.928,Our world,Not our world,0.856
+33269085,Kehtaa Hai Dil Baar Baar,Our world,Our world,0.726,0.726,Our world,Not our world,0.452
+22850072,Jaffa,Our world,Our world,0.997,0.997,Our world,Not our world,0.994
+32995570,The Monk and the Woman,Our world,Our world,0.867,0.867,Our world,Not our world,0.734
+2189914,Roseland,Our world,Our world,0.967,0.967,Our world,Not our world,0.935
+27326736,Varnapakittu,Our world,Our world,0.993,0.993,Our world,Not our world,0.986
+1453549,Normal,Our world,Our world,0.942,0.942,Our world,Not our world,0.883
+10117636,Mukhsin,Our world,Our world,0.957,0.957,Our world,Not our world,0.913
+28848113,Yoga Hakwon,Our world,Our world,0.922,0.922,Our world,Not our world,0.845
+32999017,Yankee Pasha,Our world,Our world,0.891,0.891,Our world,Not our world,0.781
+35083022,Arasiyal,Our world,Our world,0.995,0.995,Our world,Not our world,0.99
+11544346,Below Utopia,Our world,Our world,0.904,0.904,Our world,Not our world,0.807
+11952667,24 Hours in London,Our world,Our world,0.963,0.963,Our world,Not our world,0.927
+18813698,Aniyathi Pravu,Our world,Our world,0.922,0.922,Our world,Not our world,0.845
+3611848,The Finishing Line,Our world,Not our world,0.511,0.489,Not our world,Our world,0.022
+3272326,Painted Fire,Our world,Our world,0.924,0.924,Our world,Not our world,0.847
+10731337,The 25th Hour,Our world,Our world,0.931,0.931,Our world,Not our world,0.862
+13099032,Forbidden Priests,Our world,Our world,0.946,0.946,Our world,Not our world,0.891
+27334628,Iodine,Our world,Our world,0.781,0.781,Our world,Not our world,0.561
+22984086,The Final Inch,Our world,Our world,0.938,0.938,Our world,Not our world,0.877
+19070310,When Love Begins,Our world,Our world,0.728,0.728,Our world,Not our world,0.456
+3985740,Blue Juice,Our world,Our world,0.928,0.928,Our world,Not our world,0.856
+30724062,Haze,Our world,Our world,0.949,0.949,Our world,Not our world,0.897
+31156636,Meghamalhar,Our world,Our world,0.962,0.962,Our world,Not our world,0.923
+30049555,Kudirithe Cup Coffee,Our world,Our world,0.968,0.968,Our world,Not our world,0.936
+1365502,Teacher's Pet,Our world,Our world,0.813,0.813,Our world,Not our world,0.626
+28662070,"My Body, My Child",Our world,Our world,0.908,0.908,Our world,Not our world,0.816
+3969430,Unaru,Our world,Our world,0.921,0.921,Our world,Not our world,0.843
+273593,Jedda,Our world,Not our world,0.574,0.426,Not our world,Our world,0.147
+35057029,Corky,Our world,Our world,0.988,0.988,Our world,Not our world,0.977
+2533663,Dragon Gate Inn,Our world,Our world,0.859,0.859,Our world,Not our world,0.718
+5470432,Rosenstrasse,Our world,Our world,0.898,0.898,Our world,Not our world,0.796
+27179450,Fast and Loose,Our world,Our world,0.88,0.88,Our world,Not our world,0.761
+8822504,Rocking Horse,Our world,Our world,0.954,0.954,Our world,Not our world,0.909
+8595798,The Face Behind The Mask,Our world,Our world,0.865,0.865,Our world,Not our world,0.729
+35987367,The Ryan White Story,Our world,Our world,0.937,0.937,Our world,Not our world,0.873
+7483515,Doing Time,Our world,Our world,0.977,0.977,Our world,Not our world,0.953
+16051516,Delice Paloma,Our world,Our world,0.956,0.956,Our world,Not our world,0.912
+28978765,The Crossing,Our world,Our world,0.961,0.961,Our world,Not our world,0.922
+8614238,Dena Paona,Our world,Our world,0.963,0.963,Our world,Not our world,0.925
+18769534,Neninthe,Our world,Our world,0.945,0.945,Our world,Not our world,0.891
+20906960,When Taekwondo Strikes,Our world,Our world,0.873,0.873,Our world,Not our world,0.747
+329338,The Boys Next Door,Our world,Our world,0.983,0.983,Our world,Not our world,0.966
+22657516,The Prodigal Trilogy,Our world,Our world,0.867,0.867,Our world,Not our world,0.734
+30170738,Die Abenteuer des Werner Holt,Our world,Our world,0.88,0.88,Our world,Not our world,0.76
+2125486,The Eagle,Our world,Our world,0.564,0.564,Our world,Not our world,0.127
+1506586,Body and Soul,Our world,Our world,0.773,0.773,Our world,Not our world,0.546
+1834015,Quick Change,Our world,Our world,0.997,0.997,Our world,Not our world,0.993
+9950884,The Mark of Cain,Our world,Our world,0.718,0.718,Our world,Not our world,0.437
+26156614,Chrystal,Our world,Our world,0.984,0.984,Our world,Not our world,0.968
+30237779,On the Way Home,Our world,Our world,0.952,0.952,Our world,Not our world,0.903
+9610735,Protégé,Our world,Our world,0.784,0.784,Our world,Not our world,0.569
+1424739,Pierrot le fou,Our world,Our world,0.967,0.967,Our world,Not our world,0.933
+1613245,Kadhalan,Our world,Our world,0.959,0.959,Our world,Not our world,0.919
+7532215,Skinwalkers,Our world,Our world,0.927,0.927,Our world,Not our world,0.853
+9425532,Army,Our world,Our world,0.954,0.954,Our world,Not our world,0.908
+19897850,Cheluvina Chittara,Our world,Our world,0.994,0.994,Our world,Not our world,0.988
+29419841,Liar Game: The Final Stage,Our world,Our world,0.932,0.932,Our world,Not our world,0.863
+4628722,Ae Fond Kiss,Our world,Our world,0.982,0.982,Our world,Not our world,0.965
+915306,Better Off Dead,Our world,Our world,0.99,0.99,Our world,Not our world,0.98
+24583367,Becky,Our world,Our world,0.896,0.896,Our world,Not our world,0.792
+22265682,Rathi Nirvedam,Our world,Our world,0.899,0.899,Our world,Not our world,0.798
+21757558,Paging Emma,Our world,Our world,0.761,0.761,Our world,Not our world,0.522
+5305319,Pyaar Diwana Hota Hai,Our world,Our world,0.865,0.865,Our world,Not our world,0.73
+19960374,Le Grand Akshan,Our world,Not our world,0.545,0.455,Not our world,Our world,0.091
+33910030,Solo,Our world,Our world,0.962,0.962,Our world,Not our world,0.925
+17578735,An Education,Our world,Our world,0.967,0.967,Our world,Not our world,0.933
+8841918,Bulat-Batır,Our world,Our world,0.937,0.937,Our world,Not our world,0.875
+35942294,Get Married 2,Our world,Our world,0.742,0.742,Our world,Not our world,0.484
+15873820,Tight Spot,Our world,Our world,0.932,0.932,Our world,Not our world,0.865
+7087167,The Country Girl,Our world,Our world,0.981,0.981,Our world,Not our world,0.962
+18566573,I'm Not Single,Our world,Our world,0.927,0.927,Our world,Not our world,0.855
+36006554,"Ricardo, Miriam y Fidel",Our world,Our world,0.927,0.927,Our world,Not our world,0.853
+9055525,Manevri na petiya etazh,Our world,Our world,0.921,0.921,Our world,Not our world,0.841
+28687718,Yuvan Yuvathi,Our world,Our world,0.99,0.99,Our world,Not our world,0.981
+32272408,Scratch,Our world,Our world,0.905,0.905,Our world,Not our world,0.81
+1169305,Okinawa Rendez-vous,Our world,Our world,0.964,0.964,Our world,Not our world,0.928
+6030966,Rakhi,Our world,Our world,0.976,0.976,Our world,Not our world,0.951
+5416203,Profound Desires of the Gods,Our world,Our world,0.82,0.82,Our world,Not our world,0.64
+15248353,My Brilliant Career,Our world,Our world,0.944,0.944,Our world,Not our world,0.889
+2089001,Lady Beware,Our world,Our world,0.95,0.95,Our world,Not our world,0.9
+560449,High Sierra,Our world,Our world,0.977,0.977,Our world,Not our world,0.954
+6807441,Catch the black sunshine,Our world,Our world,0.917,0.917,Our world,Not our world,0.834
+26246642,Recep İvedik 3,Our world,Our world,0.904,0.904,Our world,Not our world,0.809
+11842746,Ladies They Talk About,Our world,Our world,0.953,0.953,Our world,Not our world,0.907
+22826758,Confucius,Our world,Our world,0.69,0.69,Our world,Not our world,0.38
+19293270,The Forgotten,Our world,Our world,0.956,0.956,Our world,Not our world,0.912
+3447112,The Off Season,Our world,Our world,0.593,0.593,Our world,Not our world,0.186
+12124469,The Strange Door,Our world,Our world,0.976,0.976,Our world,Not our world,0.952
+17244774,Jaggubhai,Our world,Our world,0.954,0.954,Our world,Not our world,0.908
+9170457,The Lost Moment,Our world,Our world,0.945,0.945,Our world,Not our world,0.891
+3484353,Stephen Tobolowsky's Birthday Party,Our world,Our world,0.956,0.956,Our world,Not our world,0.912
+8168406,Jungle Girl,Our world,Our world,0.871,0.871,Our world,Not our world,0.741
+31431586,The Lost World of the Crystal Skull,Our world,Our world,0.849,0.849,Our world,Not our world,0.697
+36325441,Mere Dost Picture Abhi Baki Hai,Our world,Our world,0.872,0.872,Our world,Not our world,0.744
+21686862,Colour Blind,Our world,Our world,0.978,0.978,Our world,Not our world,0.956
+15234055,Madame Freedom,Our world,Our world,0.847,0.847,Our world,Not our world,0.693
+25731303,Raffles The Amateur Cracksman,Our world,Our world,0.881,0.881,Our world,Not our world,0.762
+9609238,The Lone Defender,Our world,Our world,0.794,0.794,Our world,Not our world,0.588
+5641052,The Charge of the Light Brigade,Our world,Our world,0.981,0.981,Our world,Not our world,0.961
+31114082,Thachiledathu Chundan,Our world,Our world,0.977,0.977,Our world,Not our world,0.955
+6252532,Quicksilver,Our world,Our world,0.942,0.942,Our world,Not our world,0.884
+16262444,A Beautiful New World,Our world,Our world,0.932,0.932,Our world,Not our world,0.865
+11375668,Anokha Milan,Our world,Our world,0.837,0.837,Our world,Not our world,0.673
+6184362,Song of the West,Our world,Our world,0.947,0.947,Our world,Not our world,0.894
+26498520,Annarakkannanum Thannalayathu,Our world,Our world,0.832,0.832,Our world,Not our world,0.663
+27721783,Le Bonheur,Our world,Our world,0.956,0.956,Our world,Not our world,0.912
+20734302,Kasethan Kadavulada,Our world,Our world,0.977,0.977,Our world,Not our world,0.954
+30230467,So Undercover,Our world,Our world,0.981,0.981,Our world,Not our world,0.962
+5939591,Salvation!,Our world,Our world,0.767,0.767,Our world,Not our world,0.534
+923518,Dames,Our world,Our world,0.96,0.96,Our world,Not our world,0.92
+17603844,Man Conquers Space,Our world,Our world,0.957,0.957,Our world,Not our world,0.914
+16471234,Against a Crooked Sky,Our world,Our world,0.948,0.948,Our world,Not our world,0.895
+15796936,About a Girl,Our world,Our world,0.899,0.899,Our world,Not our world,0.798
+8660363,Dulha Mil Gaya,Our world,Our world,0.994,0.994,Our world,Not our world,0.988
+12427020,Le Grand Chemin,Our world,Our world,0.936,0.936,Our world,Not our world,0.871
+7077690,Narendra Makan Jayakanthan Vaka,Our world,Our world,0.845,0.845,Our world,Not our world,0.69
+4915922,Caótica Ana,Our world,Our world,0.926,0.926,Our world,Not our world,0.853
+7543423,Come September,Our world,Our world,0.978,0.978,Our world,Not our world,0.956
+36459873,Dirty Laundry,Our world,Our world,0.819,0.819,Our world,Not our world,0.639
+25541925,Abandoned,Our world,Our world,0.906,0.906,Our world,Not our world,0.813
+13505565,El Viento,Our world,Our world,0.932,0.932,Our world,Not our world,0.864
+17117633,I Dismember Mama,Our world,Our world,0.869,0.869,Our world,Not our world,0.738
+36694867,Ceddo,Our world,Our world,0.823,0.823,Our world,Not our world,0.647
+2792524,Seoul Raiders,Our world,Not our world,0.629,0.371,Not our world,Our world,0.259
+9532900,I Even Met Happy Gypsies,Our world,Our world,0.964,0.964,Our world,Not our world,0.927
+17595071,Company Man,Our world,Our world,0.89,0.89,Our world,Not our world,0.78
+73473,Footlight Parade,Our world,Our world,0.947,0.947,Our world,Not our world,0.893
+18656678,With or Without You,Our world,Our world,0.827,0.827,Our world,Not our world,0.653
+4109412,Sanctuary,Our world,Our world,0.966,0.966,Our world,Not our world,0.932
+18967483,Through the Back Door,Our world,Our world,0.991,0.991,Our world,Not our world,0.981
+26273354,Hot Rod Girl,Our world,Our world,0.962,0.962,Our world,Not our world,0.924
+4139688,Terminal Velocity,Our world,Our world,0.562,0.562,Our world,Not our world,0.125
+36445964,Unforgivable,Our world,Our world,0.923,0.923,Our world,Not our world,0.845
+6656961,Aces Go Places,Our world,Our world,0.707,0.707,Our world,Not our world,0.415
+9628111,The Mystery Squadron,Our world,Our world,0.83,0.83,Our world,Not our world,0.66
+6183212,Towed in a Hole,Our world,Our world,0.746,0.746,Our world,Not our world,0.492
+24566491,Venice/Venice,Our world,Our world,0.95,0.95,Our world,Not our world,0.9
+3455547,Portrait of Hell,Our world,Our world,0.697,0.697,Our world,Not our world,0.393
+6577108,The Seven-Ups,Our world,Our world,0.809,0.809,Our world,Not our world,0.619
+5538370,The Sinister Urge,Our world,Our world,0.677,0.677,Our world,Not our world,0.354
+28751715,From the waist on,Our world,Our world,0.727,0.727,Our world,Not our world,0.454
+14784249,Mr. Winkle Goes to War,Our world,Our world,0.904,0.904,Our world,Not our world,0.808
+30730483,Other Angels,Our world,Our world,0.904,0.904,Our world,Not our world,0.808
+28557616,Neythukaran,Our world,Our world,0.901,0.901,Our world,Not our world,0.802
+16164212,I'm Going Home,Our world,Our world,0.976,0.976,Our world,Not our world,0.951
+17172484,Hong Kong Bronx,Our world,Our world,0.898,0.898,Our world,Not our world,0.796
+19417127,The Lazarus Child,Our world,Our world,0.861,0.861,Our world,Not our world,0.723
+12297130,Two Hearts in ¾ Time,Our world,Our world,0.922,0.922,Our world,Not our world,0.844
+62115,Love Affair,Our world,Our world,0.968,0.968,Our world,Not our world,0.935
+16304395,Enemy Territory,Our world,Our world,0.888,0.888,Our world,Not our world,0.776
+193845,The Three Faces of Eve,Our world,Our world,0.871,0.871,Our world,Not our world,0.742
+9698861,Ninaithale,Our world,Our world,0.943,0.943,Our world,Not our world,0.886
+21038272,Oru Vidukadhai Oru Thodarkadhai,Our world,Our world,0.997,0.997,Our world,Not our world,0.994
+1741449,The Young Master,Our world,Our world,0.792,0.792,Our world,Not our world,0.585
+12114243,Ober Da Bakod,Our world,Our world,0.934,0.934,Our world,Not our world,0.868
+18991745,Smith,Our world,Our world,0.961,0.961,Our world,Not our world,0.922
+24083094,Eat Pray Love,Our world,Our world,0.92,0.92,Our world,Not our world,0.84
+26364940,Trapped by Television,Our world,Our world,0.858,0.858,Our world,Not our world,0.716
+26987591,Jayasimha,Our world,Our world,0.943,0.943,Our world,Not our world,0.887
+770260,For the Boys,Our world,Our world,0.99,0.99,Our world,Not our world,0.98
+7285447,Between Us,Our world,Our world,0.926,0.926,Our world,Not our world,0.852
+33845451,The Sensual Man,Our world,Our world,0.876,0.876,Our world,Not our world,0.753
+24336780,My Boy Jack,Our world,Our world,0.947,0.947,Our world,Not our world,0.894
+33362127,The Princess of Temple Street,Our world,Our world,0.958,0.958,Our world,Not our world,0.916
+3787617,Fulltime Killer,Our world,Our world,0.897,0.897,Our world,Not our world,0.794
+15671725,Student Exchange,Our world,Our world,0.886,0.886,Our world,Not our world,0.772
+9678335,Vasantha Vaasal,Our world,Our world,0.982,0.982,Our world,Not our world,0.965
+12075531,The Man from Blankley's,Our world,Our world,0.773,0.773,Our world,Not our world,0.547
+26119991,Krótki dzień pracy,Our world,Our world,0.646,0.646,Our world,Not our world,0.293
+11214013,Dreamz,Our world,Our world,0.891,0.891,Our world,Not our world,0.782
+4213213,CrissCross,Our world,Our world,0.978,0.978,Our world,Not our world,0.955
+20931537,The House Behind the Cedars,Our world,Our world,0.949,0.949,Our world,Not our world,0.898
+25215748,David and Goliath,Our world,Our world,0.898,0.898,Our world,Not our world,0.796
+34710145,Les Petites vacances,Our world,Our world,0.928,0.928,Our world,Not our world,0.856
+1605019,Po Mo Knock Knock,Our world,Our world,0.856,0.856,Our world,Not our world,0.712
+28744397,Under Secret Orders,Our world,Our world,0.873,0.873,Our world,Not our world,0.746
+12253172,A Day with My Son,Our world,Our world,0.973,0.973,Our world,Not our world,0.947
+21585746,Closed for Winter,Our world,Our world,0.884,0.884,Our world,Not our world,0.768
+27812724,Toast,Our world,Our world,0.983,0.983,Our world,Not our world,0.966
+27375017,The Good Guys and the Bad Guys,Our world,Our world,0.862,0.862,Our world,Not our world,0.724
+29104772,Escort Girl,Our world,Our world,0.956,0.956,Our world,Not our world,0.912
+34907074,Deconstruction Red,Our world,Our world,0.957,0.957,Our world,Not our world,0.914
+15609471,Expresso,Our world,Our world,0.956,0.956,Our world,Not our world,0.913
+2236468,Ek Ajnabee,Our world,Our world,0.962,0.962,Our world,Not our world,0.923
+9474810,Jait Re Jait,Our world,Our world,0.973,0.973,Our world,Not our world,0.947
+13873910,Virgin Snow,Our world,Our world,0.985,0.985,Our world,Not our world,0.97
+28166320,Eradane Maduve,Our world,Our world,0.905,0.905,Our world,Not our world,0.81
+14358514,Beyond the Walls,Our world,Our world,0.863,0.863,Our world,Not our world,0.726
+35367084,Vi hade i alla fall tur med vädret – igen,Our world,Our world,0.901,0.901,Our world,Not our world,0.802
+1370930,Cul-de-Sac,Our world,Our world,0.712,0.712,Our world,Not our world,0.425
+24491249,Mistrial,Our world,Our world,0.915,0.915,Our world,Not our world,0.829
+27362209,Padduram,Our world,Our world,0.615,0.615,Our world,Not our world,0.231
+28170828,Nivedyam,Our world,Our world,0.868,0.868,Our world,Not our world,0.736
+20015850,Burning Palms,Our world,Our world,0.946,0.946,Our world,Not our world,0.891
+8691570,The Widow of Saint-Pierre,Our world,Our world,0.923,0.923,Our world,Not our world,0.847
+30356467,Laila Majnu,Our world,Our world,0.987,0.987,Our world,Not our world,0.974
+33583110,Karnaa,Our world,Our world,0.989,0.989,Our world,Not our world,0.977
+30490651,Ithu Nammude Katha,Our world,Our world,0.991,0.991,Our world,Not our world,0.982
+3377808,Dandelion,Our world,Our world,0.978,0.978,Our world,Not our world,0.955
+26332561,In the Crease,Our world,Not our world,0.758,0.242,Not our world,Our world,0.517
+9698112,Aanch,Our world,Our world,0.917,0.917,Our world,Not our world,0.834
+5979828,The Wedding Album,Our world,Our world,0.884,0.884,Our world,Not our world,0.769
+1266819,Aliens of the Deep,Our world,Not our world,0.747,0.253,Not our world,Our world,0.494
+16101688,The Watch,Our world,Our world,0.8,0.8,Our world,Not our world,0.6
+1042090,Madhouse,Our world,Our world,0.959,0.959,Our world,Not our world,0.918
+1357356,Tapeheads,Our world,Our world,0.924,0.924,Our world,Not our world,0.848
+1609520,Pride,Our world,Our world,0.987,0.987,Our world,Not our world,0.974
+2423367,She's So Lovely,Our world,Our world,0.942,0.942,Our world,Not our world,0.884
+1795280,Meenaxi: A Tale of Three Cities,Our world,Our world,0.856,0.856,Our world,Not our world,0.712
+11615294,Narrow Margin,Our world,Our world,0.977,0.977,Our world,Not our world,0.954
+32726298,On the Inside,Our world,Our world,0.87,0.87,Our world,Not our world,0.739
+32763008,Sione's 2: Unfinished Business,Our world,Our world,0.956,0.956,Our world,Not our world,0.913
+13763482,Vizontele Tuuba,Our world,Our world,0.968,0.968,Our world,Not our world,0.936
+9980173,Vizontele,Our world,Our world,0.928,0.928,Our world,Not our world,0.856
+30927581,Touchstone: Dancing With Angels,Our world,Our world,0.876,0.876,Our world,Not our world,0.752
+7159773,Jessica,Our world,Our world,0.979,0.979,Our world,Not our world,0.958
+4471177,Deaf Sam-Ryong,Our world,Our world,0.972,0.972,Our world,Not our world,0.944
+11553544,Natutulog Pa Ang Diyos,Our world,Our world,0.993,0.993,Our world,Not our world,0.986
+15491650,Return to Lonesome Dove,Our world,Our world,0.837,0.837,Our world,Not our world,0.675
+21881879,The Bramble Bush,Our world,Our world,0.953,0.953,Our world,Not our world,0.907
+17826058,Sex,Our world,Our world,0.853,0.853,Our world,Not our world,0.707
+13091003,Kibera Kid,Our world,Our world,0.892,0.892,Our world,Not our world,0.785
+20267538,Our Feature Presentation,Our world,Our world,0.917,0.917,Our world,Not our world,0.833
+24936756,Alegre ma non troppo,Our world,Our world,0.831,0.831,Our world,Not our world,0.662
+262770,The Tango Lesson,Our world,Our world,0.96,0.96,Our world,Not our world,0.919
+2430261,White Squall,Our world,Our world,0.86,0.86,Our world,Not our world,0.72
+15897270,Akku,Our world,Our world,0.915,0.915,Our world,Not our world,0.829
+17430659,Black Widow,Our world,Our world,0.737,0.737,Our world,Not our world,0.474
+18935792,Relentless,Our world,Our world,0.961,0.961,Our world,Not our world,0.922
+7903143,Kadhalukku Mariyadhai,Our world,Our world,0.963,0.963,Our world,Not our world,0.926
+564966,And God Created Woman,Our world,Our world,0.993,0.993,Our world,Not our world,0.987
+11843004,Particles of Truth,Our world,Our world,0.958,0.958,Our world,Not our world,0.915
+19587474,Padamati Sandhya Ragam,Our world,Our world,0.998,0.998,Our world,Not our world,0.996
+27768311,The Girl Next Door: Taste of Short Steps,Our world,Our world,0.958,0.958,Our world,Not our world,0.916
+32987469,The Cup Winner,Our world,Our world,0.933,0.933,Our world,Not our world,0.867
+3963744,Daybreak,Our world,Not our world,0.862,0.138,Not our world,Our world,0.724
+1954198,The Gay Sisters,Our world,Our world,0.886,0.886,Our world,Not our world,0.773
+14250331,Woodstock Villa,Our world,Our world,0.959,0.959,Our world,Not our world,0.918
+10065556,Anatomy 2,Our world,Our world,0.887,0.887,Our world,Not our world,0.775
+36271662,Mon Bole Priya Priya,Our world,Our world,0.918,0.918,Our world,Not our world,0.835
+27397002,Answers to Nothing,Our world,Our world,0.96,0.96,Our world,Not our world,0.919
+9751411,Boot Hill,Our world,Our world,0.802,0.802,Our world,Not our world,0.603
+24551173,Invisible Wings,Our world,Our world,0.712,0.712,Our world,Not our world,0.424
+15418729,Business as Usual,Our world,Our world,0.971,0.971,Our world,Not our world,0.942
+24506220,Sahara,Our world,Our world,0.976,0.976,Our world,Not our world,0.952
+2173985,The Cheap Detective,Our world,Our world,0.927,0.927,Our world,Not our world,0.853
+3044673,High Treason,Our world,Our world,0.899,0.899,Our world,Not our world,0.797
+19868108,Nancy Drew and the Hidden Staircase,Our world,Our world,0.795,0.795,Our world,Not our world,0.59
+12781074,Stella,Our world,Our world,0.997,0.997,Our world,Not our world,0.994
+30460616,Shattered Image,Our world,Our world,0.908,0.908,Our world,Not our world,0.817
+22265112,Yavanika,Our world,Our world,0.902,0.902,Our world,Not our world,0.804
+22835254,Deadly Strangers,Our world,Our world,0.937,0.937,Our world,Not our world,0.874
+15094763,King of Thieves,Our world,Our world,0.852,0.852,Our world,Not our world,0.704
+32174575,Homeless Joe,Our world,Not our world,0.625,0.375,Not our world,Our world,0.251
+9381735,Kanda Naal Mudhal,Our world,Our world,0.942,0.942,Our world,Not our world,0.883
+23069508,Mother and Child,Our world,Our world,0.987,0.987,Our world,Not our world,0.973
+4427187,Vacation in Reno,Our world,Our world,0.926,0.926,Our world,Not our world,0.852
+24689511,Ash Wednesday,Our world,Our world,0.822,0.822,Our world,Not our world,0.644
+26084708,Straight Into Darkness,Our world,Our world,0.905,0.905,Our world,Not our world,0.81
+4578720,Mudhoney,Our world,Our world,0.956,0.956,Our world,Not our world,0.913
+10772263,Sanyasi,Our world,Our world,0.803,0.803,Our world,Not our world,0.607
+31025224,Escuela de vagabundos,Our world,Our world,0.963,0.963,Our world,Not our world,0.926
+28408537,Tar Creek,Our world,Our world,0.92,0.92,Our world,Not our world,0.84
+6613804,Bloodfist III: Forced to Fight,Our world,Our world,0.934,0.934,Our world,Not our world,0.868
+6340115,Manny & Lo,Our world,Our world,0.84,0.84,Our world,Not our world,0.679
+4936087,Saint Ralph,Our world,Our world,0.869,0.869,Our world,Not our world,0.737
+21829255,The Cloud Door,Our world,Our world,0.903,0.903,Our world,Not our world,0.807
+10387888,"Sleep, My Love",Our world,Our world,0.947,0.947,Our world,Not our world,0.895
+12698715,Big School-Break,Our world,Our world,0.937,0.937,Our world,Not our world,0.874
+9104429,The Miracle Woman,Our world,Our world,0.979,0.979,Our world,Not our world,0.957
+30690523,Pub Royale,Our world,Our world,0.902,0.902,Our world,Not our world,0.804
+35886865,Ace of Aces,Our world,Our world,0.828,0.828,Our world,Not our world,0.656
+7229887,Palo Alto,Our world,Our world,0.956,0.956,Our world,Not our world,0.911
+14794717,Chasers,Our world,Our world,0.866,0.866,Our world,Not our world,0.732
+25544716,Jaya Ganga,Our world,Our world,0.957,0.957,Our world,Not our world,0.915
+6954825,Iddaru Mitrulu,Our world,Our world,0.981,0.981,Our world,Not our world,0.962
+4343468,To Sleep With Anger,Our world,Our world,0.756,0.756,Our world,Not our world,0.511
+2439489,The City of No Limits,Our world,Our world,0.88,0.88,Our world,Not our world,0.761
+17093305,Hormones,Our world,Our world,0.965,0.965,Our world,Not our world,0.93
+29206417,Standing Army,Our world,Our world,0.845,0.845,Our world,Not our world,0.691
+35818975,Traxx,Our world,Our world,0.953,0.953,Our world,Not our world,0.906
+10640919,Paayum Puli,Our world,Our world,0.923,0.923,Our world,Not our world,0.845

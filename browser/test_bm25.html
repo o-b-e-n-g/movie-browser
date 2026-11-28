@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BM25 check</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#222}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1.5rem;font-size:14px}
+td,th{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left}
+.ok{color:#0f6e56;font-weight:600}.bad{color:#a32d2d;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Does bm25.js match rank_bm25?</h1>
+<p>For each test query, this page runs the browser's BM25 (bm25.js) and compares its top 10 films and scores
+with the ones rank_bm25 produced (expected_bm25.js, made by check_bm25.py).</p>
+<div id="out"></div>
+<script src="films_data.js"></script>
+<script src="bm25.js"></script>
+<script src="expected_bm25.js"></script>
+<script>
+const docs = FILMS.map(f => f.title + " " + f.summary);
+const index = new BM25(docs, new Set(STOPWORDS));
+let html = "", allOk = true;
+for (const [q, exp] of Object.entries(EXPECTED)) {
+  const got = index.search(q).slice(0, exp.length);
+  const ok = got.length === exp.length &&
+             got.every((g, i) => g.doc === exp[i].doc && Math.abs(g.score - exp[i].score) < 1e-5);
+  allOk = allOk && ok;
+  html += `<h3>${q} <span class="${ok ? "ok" : "bad"}">${ok ? "match" : "no match"}</span></h3><table>
+    <tr><th>#</th><th>bm25.js film</th><th>bm25.js score</th><th>rank_bm25 film</th><th>rank_bm25 score</th></tr>`;
+  exp.forEach((e, i) => {
+    const g = got[i] || {};
+    html += `<tr><td>${i + 1}</td><td>${g.doc !== undefined ? FILMS[g.doc].title : ""}</td><td>${g.score !== undefined ? g.score.toFixed(4) : ""}</td>
+             <td>${FILMS[e.doc].title}</td><td>${e.score.toFixed(4)}</td></tr>`;
+  });
+  html += "</table>";
+}
+document.getElementById("out").innerHTML =
+  `<p class="${allOk ? "ok" : "bad"}">${allOk ? "All queries match." : "Some queries do not match."}</p>` + html;
+</script>
+</body>
+</html>

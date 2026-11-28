@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie browser</title>
+<style>
+:root{
+  --bg:#faf9f6;--card:#ffffff;--text:#1f1e1b;--muted:#6b6a64;--faint:#9a988f;--line:#e6e3da;--line2:#d3d0c5;
+  --accent:#185fa5;--accent-bg:#e6f1fb;--mark:#fae3a5;
+  --s0b:#fbeaf0;--s0t:#72243e;--s1b:#e1f5ee;--s1t:#085041;--s2b:#faeeda;--s2t:#633806;
+  --s3b:#e6f1fb;--s3t:#0c447c;--s4b:#fcebeb;--s4t:#791f1f;--s5b:#eeedfe;--s5t:#3c3489;
+  --wb:#f1efe8;--wt:#444441;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#191918;--card:#232322;--text:#ecebe6;--muted:#a8a69e;--faint:#77756e;--line:#34332f;--line2:#4a4944;
+  --accent:#85b7eb;--accent-bg:#0c447c;--mark:#7a5a12;
+  --s0b:#72243e;--s0t:#f4c0d1;--s1b:#085041;--s1t:#9fe1cb;--s2b:#633806;--s2t:#fac775;
+  --s3b:#0c447c;--s3t:#b5d4f4;--s4b:#791f1f;--s4t:#f7c1c1;--s5b:#3c3489;--s5t:#cecbf6;
+  --wb:#444441;--wt:#d3d1c7;
+}}
+:root[data-theme=dark]{
+  --bg:#191918;--card:#232322;--text:#ecebe6;--muted:#a8a69e;--faint:#77756e;--line:#34332f;--line2:#4a4944;
+  --accent:#85b7eb;--accent-bg:#0c447c;--mark:#7a5a12;
+  --s0b:#72243e;--s0t:#f4c0d1;--s1b:#085041;--s1t:#9fe1cb;--s2b:#633806;--s2t:#fac775;
+  --s3b:#0c447c;--s3t:#b5d4f4;--s4b:#791f1f;--s4t:#f7c1c1;--s5b:#3c3489;--s5t:#cecbf6;
+  --wb:#444441;--wt:#d3d1c7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:15px;font-weight:600;margin:28px 0 10px}
+.sub{color:var(--muted);margin:0 0 20px}
+.search{display:flex;gap:8px}
+.search input{flex:1;height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:10px;background:var(--card)}
+.search input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btn{height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:10px;background:var(--card);cursor:pointer}
+.btn:hover{border-color:var(--faint)}
+.btn.small{height:30px;padding:0 10px;border-radius:8px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tile-btn{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border-radius:12px;border:1px solid transparent;cursor:pointer}
+.tile-btn:hover{border-color:currentColor}
+.tile-btn .name{font-weight:600}
+.tile-btn .desc{font-size:13px;opacity:.9;margin-top:2px}
+.tile-btn .n{font-size:12px;margin-top:6px;opacity:.85}
+.ic{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.s0{background:var(--s0b);color:var(--s0t)}.s1{background:var(--s1b);color:var(--s1t)}.s2{background:var(--s2b);color:var(--s2t)}
+.s3{background:var(--s3b);color:var(--s3t)}.s4{background:var(--s4b);color:var(--s4t)}.s5{background:var(--s5b);color:var(--s5t)}
+.w{background:var(--wb);color:var(--wt)}
+.foot{color:var(--faint);font-size:13px;margin-top:36px}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;margin-top:8px}
+@media (max-width:760px){.layout{grid-template-columns:1fr}.layout main{order:-1}}
+.fh{font-size:13px;font-weight:600;color:var(--muted);margin:18px 0 6px}
+.fh:first-child{margin-top:0}
+.fo{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;cursor:pointer}
+.fo input{margin:0;accent-color:var(--accent)}
+.fo .ic{width:16px;height:16px;flex-basis:16px}
+.fo .n{margin-left:auto;color:var(--faint);font-size:12px}
+.fo.zero{color:var(--faint)}
+.more{background:none;border:0;padding:4px 0;color:var(--accent);cursor:pointer;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--card);cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px;font-size:14px;color:var(--muted)}
+.bar select{height:30px;border:1px solid var(--line2);border-radius:8px;background:var(--card);padding:0 8px}
+.bar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:4px 0 6px}
+.rule{border-radius:12px;padding:12px 14px;font-size:14px}
+.rule .h{display:flex;gap:8px;align-items:center;font-weight:600}
+.rule .k{font-size:12px;opacity:.85;margin:1px 0 8px}
+.rule p{margin:4px 0}
+.card{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tile{flex:0 0 52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.tile .ic{width:26px;height:26px}
+.title{font-size:16px;font-weight:600;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.title:hover{text-decoration:underline}
+.meta{font-size:13px;color:var(--muted)}
+.badges{margin-top:4px}
+.b{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;margin:4px 4px 0 0}
+.bo{border:1px solid var(--line2);color:var(--muted)}
+.bt{background:var(--wb);color:var(--wt)}
+.sum{font-size:14px;color:var(--muted);margin-top:8px}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.detail{font-size:13px;color:var(--muted);margin-top:8px}
+.score{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.empty{color:var(--muted);padding:24px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="home"></div>
+  <div id="browse" class="hidden">
+    <div class="top">
+      <button class="btn" id="homeBtn" aria-label="Back to the start page">Home</button>
+      <div class="search" style="flex:1"><input id="q" type="search" placeholder="Search plots, like a heist that goes wrong" aria-label="Search plots"></div>
+    </div>
+    <div class="chips" id="tags"></div>
+    <div class="chips" id="active" style="margin-top:8px"></div>
+    <div class="layout">
+      <aside id="facets" aria-label="Filters"></aside>
+      <main>
+        <div id="rules"></div>
+        <div class="bar">
+          <span id="count"></span>
+          <label>Sort <select id="sort"></select></label>
+          <label><input type="checkbox" id="showScores"> Show BM25 scores</label>
+        </div>
+        <div id="results"></div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<script src="films_data.js"></script>
+<script src="bm25.js"></script>
+<script>
+// ---------- Setup ----------
+const ICON = {
+  heart: "M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572",
+  home: "M5 12l-2 0l9 -9l9 9l-2 0M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6",
+  trophy: "M8 21l8 0M12 17l0 4M7 4l10 0M17 4v8a5 5 0 0 1 -10 0v-8M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
+  shield: "M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3",
+  alert: "M12 9v4M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0zM12 16h.01",
+  scale: "M7 20l10 0M6 6l6 -1l6 1M12 3l0 17M9 12l-3 -6l-3 6a3 3 0 0 0 6 0M21 12l-3 -6l-3 6a3 3 0 0 0 6 0",
+  world: "M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18",
+  sparkles: "M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z",
+  planet: "M18.816 13.58c2.292 2.138 3.546 4 3.092 4.9c-.745 1.46 -5.783 -.259 -11.255 -3.838c-5.47 -3.579 -9.304 -7.664 -8.56 -9.123c.464 -.91 2.926 -.444 5.803 .805M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"
+};
+const icon = name => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[name]}"/></svg>`;
+
+const STORY_ICON = {"Choosing who to love": "heart", "Finding where you belong": "home", "Chasing after a goal": "trophy",
+  "Defending a cause": "shield", "Facing a deadly threat": "alert", "Crossing the line and paying for it": "scale"};
+const WORLD_ICON = {"Our world": "world", "Our world, but something impossible happens": "sparkles", "A made-up world": "planet"};
+const STORY = Object.fromEntries(CATEGORIES.map((c, i) => [c.name, {...c, cls: "s" + i, icon: STORY_ICON[c.name]}]));
+const WORLD = Object.fromEntries(WORLDS.map(w => [w.name, {...w, cls: "w", icon: WORLD_ICON[w.name]}]));
+const REL_ORDER = ["Sequel or series", "Remake", "Based on a book or other work", "Standalone"];
+const multi = s => s.split(" | ");
+
+const FACETS = [
+  {key: "story", label: "What's it about?", get: f => [f.type_of_story], order: Object.keys(STORY), icons: STORY},
+  {key: "world", label: "What kind of world?", get: f => [f.kind_of_world], order: Object.keys(WORLD), icons: WORLD},
+  {key: "rel", label: "Linked to other films?", get: f => multi(f.relationship), order: REL_ORDER},
+  {key: "decade", label: "Decade", get: f => [f.decade]},
+  {key: "country", label: "Country", get: f => multi(f.countries), byCount: true, show: 8},
+];
+const TAGS = [["Animated", "animated"], ["Documentary", "documentary"], ["Short", "short"],
+              ["Secret revealed", "secret_revealed"], ["Fresh start", "fresh_start"]];
+for (const fc of FACETS) {          // values for decade and country come from the data
+  if (fc.order) continue;
+  const n = new Map();
+  FILMS.forEach(f => fc.get(f).forEach(v => n.set(v, (n.get(v) || 0) + 1)));
+  fc.order = [...n.keys()].sort((a, b) => (a === "Unknown") - (b === "Unknown") ||
+    (fc.byCount ? n.get(b) - n.get(a) : 0) || a.localeCompare(b));
+}
+
+const index = new BM25(FILMS.map(f => f.title + " " + f.summary), new Set(STOPWORDS));
+const stopSet = new Set(STOPWORDS);
+
+const state = {q: "", sel: Object.fromEntries(FACETS.map(f => [f.key, new Set()])), tags: new Set(),
+  sort: "relevance", showScores: false, open: new Set(), limit: 50, expanded: new Set()};
+const store = {get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+               set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }};
+let hideRules = store.get("hideRules") === "1";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const filmsWord = n => n + (n === 1 ? " film" : " films");
+
+// ---------- Start page ----------
+function renderHome() {
+  const count = (fc, v) => FILMS.filter(f => fc.get(f).includes(v)).length;
+  const tile = (fc, v, d) => `<button class="tile-btn ${d.cls}" data-k="${fc.key}" data-v="${esc(v)}">
+      ${icon(d.icon)}<span><div class="name">${esc(v)}</div><div class="desc">${esc(d.description)}</div>
+      <div class="n">${filmsWord(count(fc, v))}</div></span></button>`;
+  $("home").innerHTML = `
+    <h1>Movie browser</h1>
+    <p class="sub">${FILMS.length} films, sorted by what the story is about and what kind of world it happens in.</p>
+    <div class="search"><input id="hq" type="search" placeholder="Search plots, like a heist that goes wrong" aria-label="Search plots">
+      <button class="btn" id="hgo">Search</button></div>
+    <h2>What's it about?</h2><div class="tiles">${FACETS[0].order.map(v => tile(FACETS[0], v, STORY[v])).join("")}</div>
+    <h2>What kind of world?</h2><div class="tiles">${FACETS[1].order.map(v => tile(FACETS[1], v, WORLD[v])).join("")}</div>
+    <p style="margin-top:24px"><button class="btn" id="all">Browse all ${FILMS.length} films</button></p>
+    <p class="foot">Plot summaries and metadata from the CMU Movie Summary Corpus. Type of story and kind of world are hand-labelled.
+      Links to other films are from Wikidata. Search uses BM25.</p>`;
+  $("home").querySelectorAll(".tile-btn").forEach(b => b.onclick = () => { state.sel[b.dataset.k].add(b.dataset.v); go(); });
+  $("all").onclick = () => go();
+  const search = () => { state.q = $("hq").value.trim(); $("q").value = state.q; state.sort = state.q ? "relevance" : "title"; go(); };
+  $("hgo").onclick = search;
+  $("hq").onkeydown = e => { if (e.key === "Enter") search(); };
+}
+function go() { $("home").classList.add("hidden"); $("browse").classList.remove("hidden"); state.limit = 50; render(); window.scrollTo(0, 0); }
+function goHome() {
+  FACETS.forEach(fc => state.sel[fc.key].clear()); state.tags.clear(); state.q = ""; $("q").value = "";
+  state.open.clear(); $("browse").classList.add("hidden"); $("home").classList.remove("hidden"); renderHome(); window.scrollTo(0, 0);
+}
+
+// ---------- Filtering ----------
+let scores = null;                   // Map film index -> BM25 score, or null when there is no query
+function runSearch() {
+  scores = state.q ? new Map(index.search(state.q).map(r => [r.doc, r.score])) : null;
+}
+function passes(i, skipKey) {        // does film i pass the search, tags and every facet except skipKey?
+  if (scores && !scores.has(i)) return false;
+  const f = FILMS[i];
+  for (const [, col] of TAGS.filter(([t]) => state.tags.has(t))) if (f[col] !== "Yes") return false;
+  for (const fc of FACETS) {
+    if (fc.key === skipKey) continue;
+    const s = state.sel[fc.key];
+    if (s.size && !fc.get(f).some(v => s.has(v))) return false;   // OR within a facet, AND across facets
+  }
+  return true;
+}
+
+// ---------- Highlighting ----------
+function highlight(text) {
+  if (!state.q) return esc(text);
+  const want = new Set(tokenize(state.q, stopSet));
+  return esc(text).replace(/[A-Za-z0-9]+/g, w => {
+    const lw = w.toLowerCase();
+    return !stopSet.has(lw) && want.has(stem(lw)) ? `<mark>${w}</mark>` : w;
+  });
+}
+
+// ---------- Browser page ----------
+function render() {
+  runSearch();
+  const all = FILMS.map((_, i) => i);
+
+  // Facets with live counts
+  let h = "";
+  for (const fc of FACETS) {
+    const base = all.filter(i => passes(i, fc.key));
+    const n = new Map(); base.forEach(i => fc.get(FILMS[i]).forEach(v => n.set(v, (n.get(v) || 0) + 1)));
+    const vals = fc.show && !state.expanded.has(fc.key) ?
+      fc.order.filter((v, k) => k < fc.show || state.sel[fc.key].has(v)) : fc.order;
+    h += `<div class="fh">${fc.label}</div>`;
+    for (const v of vals) {
+      const c = n.get(v) || 0, on = state.sel[fc.key].has(v), ic = fc.icons ? icon(fc.icons[v].icon) : "";
+      h += `<label class="fo ${c ? "" : "zero"}"><input type="checkbox" ${on ? "checked" : ""} data-k="${fc.key}" data-v="${esc(v)}">
+            ${ic}<span>${esc(v)}</span><span class="n">${c}</span></label>`;
+    }
+    if (fc.show && fc.order.length > fc.show)
+      h += `<button class="more" data-more="${fc.key}">${state.expanded.has(fc.key) ? "Show fewer" : `Show all ${fc.order.length}`}</button>`;
+  }
+  $("facets").innerHTML = h;
+  $("facets").querySelectorAll("input").forEach(c => c.onchange = () => {
+    const s = state.sel[c.dataset.k]; c.checked ? s.add(c.dataset.v) : s.delete(c.dataset.v); state.limit = 50; render();
+  });
+  $("facets").querySelectorAll(".more").forEach(b => b.onclick = () => {
+    const k = b.dataset.more; state.expanded.has(k) ? state.expanded.delete(k) : state.expanded.add(k); render();
+  });
+
+  // Tag chips and active filters
+  $("tags").innerHTML = TAGS.map(([t]) => `<button class="chip ${state.tags.has(t) ? "on" : ""}" data-t="${t}" aria-pressed="${state.tags.has(t)}">${t}</button>`).join("");
+  $("tags").querySelectorAll("button").forEach(b => b.onclick = () => {
+    state.tags.has(b.dataset.t) ? state.tags.delete(b.dataset.t) : state.tags.add(b.dataset.t); state.limit = 50; render();
+  });
+  const act = [];
+  FACETS.forEach(fc => state.sel[fc.key].forEach(v => act.push([fc.key, v])));
+  state.tags.forEach(t => act.push(["tag", t]));
+  if (state.q) act.push(["q", `Search: ${state.q}`]);
+  $("active").innerHTML = act.length ? act.map(([k, v]) => `<button class="chip on" data-k="${k}" data-v="${esc(v)}" aria-label="Remove ${esc(v)}">${esc(v)} ✕</button>`).join("") +
+    `<button class="chip" id="clear">Clear all</button>` : "";
+  $("active").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (k === "tag") state.tags.delete(b.dataset.v); else if (k === "q") { state.q = ""; $("q").value = ""; } else state.sel[k].delete(b.dataset.v);
+    render();
+  });
+  if ($("clear")) $("clear").onclick = () => { FACETS.forEach(fc => state.sel[fc.key].clear()); state.tags.clear(); state.q = ""; $("q").value = ""; render(); };
+
+  // Results
+  let res = all.filter(i => passes(i, null));
+  const sorts = {relevance: "Best match", title: "Title A to Z", new: "Newest first", old: "Oldest first"};
+  if (!state.q && state.sort === "relevance") state.sort = "title";
+  $("sort").innerHTML = Object.entries(sorts).filter(([k]) => state.q || k !== "relevance")
+    .map(([k, v]) => `<option value="${k}" ${state.sort === k ? "selected" : ""}>${v}</option>`).join("");
+  const yr = i => FILMS[i].year === "" ? null : +FILMS[i].year;
+  const cmp = {
+    relevance: (a, b) => scores.get(b) - scores.get(a) || a - b,
+    title: (a, b) => FILMS[a].title.localeCompare(FILMS[b].title),
+    new: (a, b) => (yr(a) === null) - (yr(b) === null) || yr(b) - yr(a),
+    old: (a, b) => (yr(a) === null) - (yr(b) === null) || yr(a) - yr(b),
+  };
+  res.sort(cmp[state.sort]);
+  $("count").textContent = `${filmsWord(res.length)}${res.length < FILMS.length ? ` of ${FILMS.length}` : ""}`;
+
+  renderRules(res);
+
+  $("results").innerHTML = res.length ? res.slice(0, state.limit).map(card).join("") +
+    (res.length > state.limit ? `<p><button class="btn small" id="moreRes">Show ${Math.min(50, res.length - state.limit)} more</button></p>` : "")
+    : `<p class="empty">No films match. Try removing a filter or changing the search.</p>`;
+  if ($("moreRes")) $("moreRes").onclick = () => { state.limit += 50; render(); };
+  $("results").querySelectorAll(".title, [data-toggle]").forEach(b => b.onclick = () => {
+    const i = +(b.dataset.i ?? b.dataset.toggle); state.open.has(i) ? state.open.delete(i) : state.open.add(i); render();
+  });
+  $("results").querySelectorAll("[data-like]").forEach(b => b.onclick = () => {
+    const f = FILMS[+b.dataset.like];
+    FACETS.forEach(fc => state.sel[fc.key].clear()); state.tags.clear(); state.q = ""; $("q").value = "";
+    state.sel.story.add(f.type_of_story); state.sel.world.add(f.kind_of_world); state.open.clear(); state.limit = 50;
+    render(); window.scrollTo(0, 0);
+  });
+}
+
+function renderRules(res) {
+  const picked = [...state.sel.story].map(v => ["story", v]).concat([...state.sel.world].map(v => ["world", v]));
+  if (!picked.length) { $("rules").innerHTML = ""; return; }
+  if (hideRules) {
+    $("rules").innerHTML = `<button class="btn small" id="showRules">Show what these categories mean</button>`;
+    $("showRules").onclick = () => { hideRules = false; store.set("hideRules", "0"); render(); };
+    return;
+  }
+  $("rules").innerHTML = `<div class="rules">${picked.map(([k, v]) => {
+    const d = k === "story" ? STORY[v] : WORLD[v];
+    return `<div class="rule ${d.cls}"><div class="h">${icon(d.icon)}${esc(v)}</div>
+      <div class="k">${k === "story" ? "Type of story" : "Kind of world"}</div>
+      <p>${esc(d.description)}</p>
+      ${d.not_this ? `<p><b>Not this:</b> ${esc(d.not_this)}</p>` : ""}</div>`;
+  }).join("")}</div><button class="btn small" id="hideRules">Hide these</button>`;
+  $("hideRules").onclick = () => { hideRules = true; store.set("hideRules", "1"); render(); };
+}
+
+function card(i) {
+  const f = FILMS[i], s = STORY[f.type_of_story], open = state.open.has(i);
+  const rels = multi(f.relationship).filter(r => r !== "Standalone");
+  const tags = TAGS.filter(([, c]) => f[c] === "Yes").map(([t]) => t);
+  return `<article class="card">
+    <div class="tile ${s.cls}" title="${esc(f.type_of_story)}">${icon(s.icon)}</div>
+    <div style="min-width:0;flex:1">
+      <button class="title" data-i="${i}" aria-expanded="${open}">${esc(f.title)}</button>
+      ${state.showScores && scores ? ` <span class="score">BM25 ${scores.get(i).toFixed(3)}</span>` : ""}
+      <div class="meta">${f.year || "Year unknown"} · ${esc(multi(f.countries).join(", "))}</div>
+      <div class="badges"><span class="b ${s.cls}">${esc(f.type_of_story)}</span><span class="b bo">${esc(f.kind_of_world)}</span>${
+        rels.map(r => `<span class="b bo">${esc(r)}</span>`).join("")}${tags.map(t => `<span class="b bt">${t}</span>`).join("")}</div>
+      <div class="sum ${open ? "" : "clamp"}">${highlight(f.summary)}</div>
+      <button class="more" data-toggle="${i}" aria-expanded="${open}">${open ? "Show less" : "Read more"}</button>
+      ${open ? `${f.relationship_detail ? `<div class="detail">Wikidata: ${esc(f.relationship_detail)}</div>` : ""}
+        <p style="margin:10px 0 0"><button class="btn small" data-like="${i}">More like this</button>
+        <span class="meta">&nbsp;Same type of story and kind of world</span></p>` : ""}
+    </div></article>`;
+}
+
+// ---------- Wiring ----------
+let typing;
+$("q").oninput = () => { clearTimeout(typing); typing = setTimeout(() => {
+  state.q = $("q").value.trim(); state.sort = state.q ? "relevance" : "title"; state.limit = 50; render(); }, 150); };
+$("sort").onchange = () => { state.sort = $("sort").value; render(); };
+$("showScores").onchange = () => { state.showScores = $("showScores").checked; render(); };
+$("homeBtn").onclick = goHome;
+renderHome();
+</script>
+</body>
+</html>

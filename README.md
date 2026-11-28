@@ -57,5 +57,3 @@ over each film's title and summary, with standard English stop words removed and
 - CMU Movie Summary Corpus (David Bamman, Brendan O'Connor and Noah A. Smith):
   https://www.cs.cmu.edu/~ark/personas/
 - Wikidata, queried through https://query.wikidata.org on 26 Nov 2026
-# movie-browser
-# movie-browser

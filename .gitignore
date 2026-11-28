@@ -1,0 +1,11 @@
+# Excel and Office lock files
+~$*
+# Python and Jupyter clutter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+# Large or unrelated files
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db
