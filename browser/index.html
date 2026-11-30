@@ -148,8 +148,7 @@ const FACETS = [
   {key: "decade", label: "Decade", get: f => [f.decade]},
   {key: "country", label: "Country", get: f => multi(f.countries), byCount: true, show: 8},
 ];
-const TAGS = [["Animated", "animated"], ["Documentary", "documentary"], ["Short", "short"],
-              ["Secret revealed", "secret_revealed"], ["Fresh start", "fresh_start"]];
+const TAGS = [["Animated", "animated"], ["Documentary", "documentary"], ["Short", "short"]];
 for (const fc of FACETS) {          // values for decade and country come from the data
   if (fc.order) continue;
   const n = new Map();
