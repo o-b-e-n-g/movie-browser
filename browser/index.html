@@ -73,8 +73,11 @@ h2{font-size:15px;font-weight:600;margin:28px 0 10px}
 .rule .k{font-size:12px;opacity:.85;margin:1px 0 8px}
 .rule p{margin:4px 0}
 .card{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.tile{flex:0 0 52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.tile{flex:0 0 60px;height:90px;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .tile .ic{width:26px;height:26px}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .corner{position:absolute;right:4px;bottom:4px;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.tile .corner .ic{width:15px;height:15px}
 .title{font-size:16px;font-weight:600;background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .title:hover{text-decoration:underline}
 .meta{font-size:13px;color:var(--muted)}
@@ -202,7 +205,7 @@ function renderHome() {
     <p style="margin-top:24px"><button class="btn" id="all">Browse all ${FILMS.length} films</button></p>
     <p class="foot">Plot summaries and metadata from the CMU Movie Summary Corpus. Type of story and kind of world are hand-labelled for 350 films.
       50 more were labelled by a bag-of-words classifier trained on those 350, and 25 of the 50 were then checked by hand.
-      Links to other films are from Wikidata. Search uses BM25.</p>`;
+      Links to other films are from Wikidata. Poster images are loaded from each film's Wikipedia page. Search uses BM25.</p>`;
   $("home").querySelectorAll(".tile-btn").forEach(b => b.onclick = () => { state.sel[b.dataset.k].add(b.dataset.v); go(); });
   $("all").onclick = () => go();
   const search = () => { state.q = $("hq").value.trim(); $("q").value = state.q; state.sort = state.q ? "relevance" : "title"; go(); };
@@ -360,7 +363,9 @@ function card(i) {
   const rels = multi(f.relationship).filter(r => r !== "Standalone");
   const tags = TAGS.filter(([, c]) => f[c] === "Yes").map(([t]) => t);
   return `<article class="card">
-    <div class="tile ${s.cls}" title="${esc(f.type_of_story)}">${icon(s.icon)}</div>
+    ${POSTERS[f.wiki_id]
+      ? `<div class="tile"><img src="${esc(POSTERS[f.wiki_id])}" alt="Poster for ${esc(f.title)}" loading="lazy" referrerpolicy="no-referrer"><span class="corner ${s.cls}" title="${esc(f.type_of_story)}">${icon(s.icon)}</span></div>`
+      : `<div class="tile ${s.cls}" title="${esc(f.type_of_story)}">${icon(s.icon)}</div>`}
     <div style="min-width:0;flex:1">
       <button class="title" data-i="${i}" aria-expanded="${open}">${esc(f.title)}</button>
       ${state.showScores && scores ? ` <span class="score">BM25 ${scores.get(i).toFixed(3)}</span>` : ""}
@@ -376,6 +381,23 @@ function card(i) {
     </div></article>`;
 }
 
+// ---------- Posters ----------
+// Lead images from each film's Wikipedia page (wiki_id is the Wikipedia page ID), loaded live from Wikipedia.
+// Films without one keep the story tile. If Wikipedia can't be reached, every film keeps its tile.
+const POSTERS = {};
+async function loadPosters() {
+  const ids = FILMS.map(f => f.wiki_id);
+  for (let i = 0; i < ids.length; i += 50) {
+    try {
+      const url = "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages" +
+        "&piprop=thumbnail&pithumbsize=240&pilicense=any&pageids=" + ids.slice(i, i + 50).join("|");
+      const data = await (await fetch(url)).json();
+      for (const [id, page] of Object.entries(data.query.pages)) if (page.thumbnail) POSTERS[id] = page.thumbnail.source;
+    } catch (e) { return; }
+  }
+  if (!$("browse").classList.contains("hidden")) render();
+}
+
 // ---------- Wiring ----------
 let typing;
 $("q").oninput = () => { clearTimeout(typing); typing = setTimeout(() => {
@@ -384,6 +406,7 @@ $("sort").onchange = () => { state.sort = $("sort").value; render(); };
 $("showScores").onchange = () => { state.showScores = $("showScores").checked; render(); };
 $("homeBtn").onclick = goHome;
 renderHome();
+loadPosters();
 </script>
 </body>
 </html>
