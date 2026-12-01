@@ -82,9 +82,12 @@ h2{font-size:15px;font-weight:600;margin:28px 0 10px}
 .b{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;margin:4px 4px 0 0}
 .bo{border:1px solid var(--line2);color:var(--muted)}
 .bt{background:var(--wb);color:var(--wt)}
+.bm{background:var(--accent-bg);color:var(--accent)}
 .sum{font-size:14px;color:var(--muted);margin-top:8px}
 .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .detail{font-size:13px;color:var(--muted);margin-top:8px}
+.links{display:flex;gap:6px;align-items:flex-start;font-size:13px;color:var(--text);margin-top:4px}
+.links .ic{width:15px;height:15px;flex-basis:15px;margin-top:3px;color:var(--muted)}
 .score{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .empty{color:var(--muted);padding:24px 0}
@@ -129,6 +132,10 @@ const ICON = {
   scale: "M7 20l10 0M6 6l6 -1l6 1M12 3l0 17M9 12l-3 -6l-3 6a3 3 0 0 0 6 0M21 12l-3 -6l-3 6a3 3 0 0 0 6 0",
   world: "M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18",
   sparkles: "M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z",
+  layers: "M12 4l-8 4l8 4l8 -4l-8 -4M4 12l8 4l8 -4M4 16l8 4l8 -4",
+  repeat: "M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3",
+  book: "M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6l0 13M12 6l0 13M21 6l0 13",
+  dot: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 12h.01",
   planet: "M18.816 13.58c2.292 2.138 3.546 4 3.092 4.9c-.745 1.46 -5.783 -.259 -11.255 -3.838c-5.47 -3.579 -9.304 -7.664 -8.56 -9.123c.464 -.91 2.926 -.444 5.803 .805M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"
 };
 const icon = name => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[name]}"/></svg>`;
@@ -139,14 +146,21 @@ const WORLD_ICON = {"Our world": "world", "Our world, but something impossible h
 const STORY = Object.fromEntries(CATEGORIES.map((c, i) => [c.name, {...c, cls: "s" + i, icon: STORY_ICON[c.name]}]));
 const WORLD = Object.fromEntries(WORLDS.map(w => [w.name, {...w, cls: "w", icon: WORLD_ICON[w.name]}]));
 const REL_ORDER = ["Sequel or series", "Remake", "Based on a book or other work", "Standalone"];
+const REL = {
+  "Sequel or series": {cls: "w", icon: "layers", description: "Wikidata lists it as a sequel, a prequel or part of a series."},
+  "Remake": {cls: "w", icon: "repeat", description: "Wikidata lists it as based on an earlier film."},
+  "Based on a book or other work": {cls: "w", icon: "book", description: "Wikidata lists it as based on a book, a manga or another work."},
+  "Standalone": {cls: "w", icon: "dot", description: "Wikidata lists no link to another film or work."},
+};
 const multi = s => s.split(" | ");
 
 const FACETS = [
   {key: "story", label: "What's it about?", get: f => [f.type_of_story], order: Object.keys(STORY), icons: STORY},
   {key: "world", label: "What kind of world?", get: f => [f.kind_of_world], order: Object.keys(WORLD), icons: WORLD},
-  {key: "rel", label: "Linked to other films?", get: f => multi(f.relationship), order: REL_ORDER},
+  {key: "rel", label: "Linked to other films?", get: f => multi(f.relationship), order: REL_ORDER, icons: REL},
   {key: "decade", label: "Decade", get: f => [f.decade]},
   {key: "country", label: "Country", get: f => multi(f.countries), byCount: true, show: 8},
+  {key: "by", label: "Who labelled it?", get: f => [f.labelled_by], order: ["You", "Classifier, checked by you", "Classifier only"]},
 ];
 const TAGS = [["Animated", "animated"], ["Documentary", "documentary"], ["Short", "short"]];
 for (const fc of FACETS) {          // values for decade and country come from the data
@@ -178,13 +192,16 @@ function renderHome() {
       <div class="n">${filmsWord(count(fc, v))}</div></span></button>`;
   $("home").innerHTML = `
     <h1>Movie browser</h1>
-    <p class="sub">${FILMS.length} films, sorted by what the story is about and what kind of world it happens in.</p>
+    <p class="sub">${FILMS.length} films, sorted by what the story is about and what kind of world it happens in.
+      ${FILMS.filter(f => f.labelled_by === "You").length} were labelled by hand and ${FILMS.filter(f => f.labelled_by !== "You").length} by a classifier.</p>
     <div class="search"><input id="hq" type="search" placeholder="Search plots, like a heist that goes wrong" aria-label="Search plots">
       <button class="btn" id="hgo">Search</button></div>
     <h2>What's it about?</h2><div class="tiles">${FACETS[0].order.map(v => tile(FACETS[0], v, STORY[v])).join("")}</div>
     <h2>What kind of world?</h2><div class="tiles">${FACETS[1].order.map(v => tile(FACETS[1], v, WORLD[v])).join("")}</div>
+    <h2>Linked to other films?</h2><div class="tiles">${FACETS[2].order.map(v => tile(FACETS[2], v, REL[v])).join("")}</div>
     <p style="margin-top:24px"><button class="btn" id="all">Browse all ${FILMS.length} films</button></p>
-    <p class="foot">Plot summaries and metadata from the CMU Movie Summary Corpus. Type of story and kind of world are hand-labelled.
+    <p class="foot">Plot summaries and metadata from the CMU Movie Summary Corpus. Type of story and kind of world are hand-labelled for 350 films.
+      50 more were labelled by a bag-of-words classifier trained on those 350, and 25 of the 50 were then checked by hand.
       Links to other films are from Wikidata. Search uses BM25.</p>`;
   $("home").querySelectorAll(".tile-btn").forEach(b => b.onclick = () => { state.sel[b.dataset.k].add(b.dataset.v); go(); });
   $("all").onclick = () => go();
@@ -323,6 +340,21 @@ function renderRules(res) {
   $("hideRules").onclick = () => { hideRules = true; store.set("hideRules", "1"); render(); };
 }
 
+const LINK_ORDER = ["Follows", "Followed by", "Part of", "Franchise", "Based on", "Remade as"];
+const linkText = d => d.split("; ").sort((a, b) =>
+  LINK_ORDER.indexOf(a.split(":")[0]) - LINK_ORDER.indexOf(b.split(":")[0])).join(" · ");
+
+// Films labelled by the classifier: a badge, and for checked films what the classifier had said.
+const pct = c => Math.round(+c * 100) + "% sure";
+const byBadge = f => f.labelled_by === "Classifier only" ? `<span class="b bm">Labelled by the classifier · ${pct(f.classifier_story_confidence)}</span>`
+  : f.labelled_by === "Classifier, checked by you" ? `<span class="b bm">Classifier label checked by hand</span>` : "";
+const byNote = f => {
+  if (f.labelled_by !== "Classifier, checked by you") return "";
+  const same = f.classifier_story === f.type_of_story && f.classifier_world === f.kind_of_world;
+  return `<div class="meta" style="margin-top:4px">${same ? "The classifier agreed" :
+    `The classifier said: ${esc(f.classifier_story)}, ${esc(f.classifier_world)} (${pct(f.classifier_story_confidence)})`}</div>`;
+};
+
 function card(i) {
   const f = FILMS[i], s = STORY[f.type_of_story], open = state.open.has(i);
   const rels = multi(f.relationship).filter(r => r !== "Standalone");
@@ -333,12 +365,13 @@ function card(i) {
       <button class="title" data-i="${i}" aria-expanded="${open}">${esc(f.title)}</button>
       ${state.showScores && scores ? ` <span class="score">BM25 ${scores.get(i).toFixed(3)}</span>` : ""}
       <div class="meta">${f.year || "Year unknown"} · ${esc(multi(f.countries).join(", "))}</div>
+      ${f.relationship_detail ? `<div class="links">${icon("layers")}<span>${esc(linkText(f.relationship_detail))}</span></div>` : ""}
       <div class="badges"><span class="b ${s.cls}">${esc(f.type_of_story)}</span><span class="b bo">${esc(f.kind_of_world)}</span>${
-        rels.map(r => `<span class="b bo">${esc(r)}</span>`).join("")}${tags.map(t => `<span class="b bt">${t}</span>`).join("")}</div>
+        rels.map(r => `<span class="b bo">${esc(r)}</span>`).join("")}${tags.map(t => `<span class="b bt">${t}</span>`).join("")}${byBadge(f)}</div>
+      ${byNote(f)}
       <div class="sum ${open ? "" : "clamp"}">${highlight(f.summary)}</div>
       <button class="more" data-toggle="${i}" aria-expanded="${open}">${open ? "Show less" : "Read more"}</button>
-      ${open ? `${f.relationship_detail ? `<div class="detail">Wikidata: ${esc(f.relationship_detail)}</div>` : ""}
-        <p style="margin:10px 0 0"><button class="btn small" data-like="${i}">More like this</button>
+      ${open ? `<p style="margin:10px 0 0"><button class="btn small" data-like="${i}">More like this</button>
         <span class="meta">&nbsp;Same type of story and kind of world</span></p>` : ""}
     </div></article>`;
 }

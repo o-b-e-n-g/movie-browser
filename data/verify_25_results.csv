@@ -1,0 +1,26 @@
+wiki_id,title,your_story,classifier_story,story_confidence,story_match,your_world,classifier_world,world_confidence,world_match
+4102596,Buzz,Crossing the line and paying for it,Crossing the line and paying for it,0.463,True,Our world,Our world,0.971,True
+30528861,Get Cracking,Chasing after a goal,Crossing the line and paying for it,0.215,False,Our world,Our world,0.85,True
+8585438,Purr-Chance to Dream,Facing a deadly threat,Chasing after a goal,0.354,False,A made-up world,Our world,0.898,False
+9895475,Lies and Crimes,Facing a deadly threat,Choosing who to love,0.274,False,Our world,Our world,0.982,True
+7090669,Kansas,Crossing the line and paying for it,Crossing the line and paying for it,0.503,True,Our world,Our world,0.905,True
+11441643,Stand Up for Justice: The Ralph Lazo Story,Finding where you belong,Finding where you belong,0.426,True,Our world,Our world,0.99,True
+17672486,The Bottom of the Bottle,Finding where you belong,Finding where you belong,0.346,True,Our world,Our world,0.888,True
+3732855,Heartbeeps,Chasing after a goal,Crossing the line and paying for it,0.524,False,"Our world, but something impossible happens",Our world,0.91,False
+24416448,Stone Bros.,Finding where you belong,Choosing who to love,0.449,False,Our world,Our world,0.935,True
+23150767,Code of Scotland Yard,Crossing the line and paying for it,Crossing the line and paying for it,0.408,True,Our world,Our world,0.962,True
+614828,Divine Intervention,Defending a cause,Chasing after a goal,0.461,False,"Our world, but something impossible happens",Our world,0.653,False
+34610062,Les Fanatiques,Defending a cause,Facing a deadly threat,0.424,False,Our world,Our world,0.949,True
+27138248,God is American,Chasing after a goal,Facing a deadly threat,0.427,False,Our world,Our world,0.892,True
+11937544,Cowboys and Angels,Finding where you belong,Choosing who to love,0.253,False,Our world,Our world,0.947,True
+13132619,The Bill Collector,Crossing the line and paying for it,Finding where you belong,0.385,False,Our world,Our world,0.938,True
+12594236,Night of the Living Duck,Chasing after a goal,Choosing who to love,0.614,False,A made-up world,Our world,0.812,False
+34064826,Scene No: 001,Chasing after a goal,Choosing who to love,0.503,False,Our world,Our world,0.954,True
+12349229,Texas Terror,Crossing the line and paying for it,Crossing the line and paying for it,0.256,True,Our world,Our world,0.944,True
+27842523,Don't Answer the Phone,Crossing the line and paying for it,Crossing the line and paying for it,0.407,True,Our world,Our world,0.928,True
+26113897,Kung Fu Chefs,Chasing after a goal,Facing a deadly threat,0.331,False,Our world,Our world,0.931,True
+4152420,Suzie Gold,Choosing who to love,Finding where you belong,0.585,False,Our world,Our world,0.968,True
+3528767,The Double 0 Kid,Facing a deadly threat,Crossing the line and paying for it,0.264,False,Our world,Our world,0.888,True
+29948429,Mere Sajana Saath Nibhana,Choosing who to love,Choosing who to love,0.499,True,Our world,Our world,0.914,True
+36447098,Rail Rode,Facing a deadly threat,Chasing after a goal,0.435,False,A made-up world,Our world,0.804,False
+34942818,My Kontrabida Girl,Choosing who to love,Choosing who to love,0.353,True,Our world,Our world,0.964,True

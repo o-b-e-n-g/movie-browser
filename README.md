@@ -1,7 +1,7 @@
 # INFO 202 final project: movie browser
 
-A faceted browser over 350 films from the CMU Movie Summary Corpus, with two hand-labelled facets
-(type of story and kind of world), metadata facets from CMU and Wikidata, and BM25 plot search.
+A faceted browser over 400 films from the CMU Movie Summary Corpus: 350 hand-labelled for two facets
+(type of story and kind of world), plus 50 labelled by a classifier, 25 of which were checked by hand. It has metadata facets from CMU and Wikidata, and BM25 plot search.
 
 ## About this project
 
@@ -15,8 +15,8 @@ Double-click `browser/index.html`. It needs no server and no internet connection
 
 | Folder | What's in it |
 |---|---|
-| `data/` | `labeling_sheet_split.xlsx` (the master label sheet: labels, codebook, world rules), `films_350.csv` (labels plus metadata, one row per film), CMU `movie.metadata.tsv` and its README, and the Wikidata files (`wikidata_relations.csv`, `wikidata_ids.csv`, `wikidata_query.sparql`) |
-| `classifier/` | Bag-of-words logistic regression for both facets: `make_tsvs.py`, the notebook, its input TSVs and prediction CSVs |
+| `data/` | `labeling_sheet_split.xlsx` (the master label sheet: labels, codebook, world rules), `films_350.csv` (your 350 labels plus metadata, one row per film), `films_all.csv` (the same plus the 50 classifier-labelled films; the browser uses this), `new_films_50.csv`, `verify_25.xlsx` and `verify_25_results.csv` (the classifier-labelling experiment), CMU `movie.metadata.tsv` and its README, and the Wikidata files (`wikidata_relations.csv`, `wikidata_ids.csv`, `wikidata_query.sparql`) |
+| `classifier/` | Bag-of-words logistic regression for both facets: `make_tsvs.py`, the notebook, its input TSVs and prediction CSVs, and `label_new_films.py` (labels 50 new films and picks 25 for a blind check) |
 | `clustering/` | K-means and LDA notebooks and their outputs after the category split. `before_split/` holds the earlier clustering run |
 | `browser/` | The browser (`index.html`), BM25 search (`bm25.js`), the scripts that build its data, and the BM25 check |
 | `evaluation/` | Query set and relevance judgments |
@@ -31,7 +31,8 @@ python browser/build_films.py
 python browser/make_data.py
 ```
 
-`build_films.py` joins the label sheet with the CMU metadata and Wikidata and writes `data/films_350.csv`.
+`build_films.py` joins the label sheet with the CMU metadata and Wikidata and writes `data/films_350.csv`,
+then adds the 50 classifier-labelled films (your labels for the 25 you checked) and writes `data/films_all.csv`.
 `make_data.py` turns that file, the stop words and the codebook descriptions into `browser/films_data.js`,
 which the browser loads.
 

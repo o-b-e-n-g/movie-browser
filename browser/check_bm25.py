@@ -16,7 +16,7 @@ from rank_bm25 import BM25Okapi
 
 K1, B, TOP = 1.2, 0.75, 10
 
-films = pd.read_csv("data/films_350.csv", keep_default_na=False)
+films = pd.read_csv("data/films_all.csv", keep_default_na=False)
 stopwords = set(open("browser/stopwords.txt", encoding="utf-8").read().split())
 queries = [q.strip() for q in open("browser/test_queries.txt", encoding="utf-8")
            if q.strip() and not q.startswith("#")]

@@ -1,4 +1,4 @@
-"""Turn data/films_350.csv, stopwords.txt, the codebook and the world rules into films_data.js, which the browser and test page load.
+"""Turn data/films_all.csv, stopwords.txt, the codebook and the world rules into films_data.js, which the browser and test page load.
 
 A .js file (not .json) so the pages work by double-clicking, with no web server.
 Run from the project folder:  python browser/make_data.py
@@ -6,7 +6,7 @@ Run from the project folder:  python browser/make_data.py
 import json
 import pandas as pd
 
-films = pd.read_csv("data/films_350.csv", keep_default_na=False)
+films = pd.read_csv("data/films_all.csv", keep_default_na=False)
 stopwords = [w for w in open("browser/stopwords.txt", encoding="utf-8").read().split() if w]
 
 # Rule-card text for each type of story, from the codebook tab (rows for the 6 categories).
